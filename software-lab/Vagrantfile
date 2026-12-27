@@ -1,0 +1,56 @@
+Vagrant.configure("2") do |config|
+  config.vm.box_check_update = false
+  # Ubuntu Jammy Client
+  config.vm.define "ubuntu-client" do |ubuntu|
+    ubuntu.vm.box = "bento/ubuntu-22.04"
+    ubuntu.vm.hostname = "ubuntu-client"
+    ubuntu.vm.network "private_network", ip: "192.168.56.10"
+    ubuntu.vm.provider "virtualbox" do |vb|
+      vb.name = "software-lab-ubuntu-client"
+      vb.memory = "2048"
+      vb.cpus = 2
+      vb.customize ["modifyvm", :id, "--groups", "/software-lab"]
+    end
+    ubuntu.vm.provision "shell", inline: <<-SHELL
+      echo "=== Ubuntu Client Setup ==="
+      apt-get update -y
+      echo "Ubuntu client ready for APT/dpkg demonstrations"
+    SHELL
+  end
+  # Rocky Linux 9 Client
+  config.vm.define "rocky-client" do |rocky|
+    rocky.vm.box = "bento/rockylinux-9"
+    rocky.vm.hostname = "rocky-client"
+    rocky.vm.synced_folder ".", "/vagrant", disabled: true
+    rocky.vm.network "private_network", ip: "192.168.56.12"
+    rocky.vm.provider "virtualbox" do |vb|
+      vb.name = "software-lab-rocky-client"
+      vb.memory = "2048"
+      vb.cpus = 2
+      vb.customize ["modifyvm", :id, "--groups", "/software-lab"]
+    end
+    rocky.vm.provision "shell", inline: <<-SHELL
+      echo "=== Rocky Client Setup ==="
+      dnf check-update || true
+      echo "Rocky client ready for DNF/YUM/RPM demonstrations"
+    SHELL
+  end
+  # Rocky Linux 9 Server (for local repository)
+  config.vm.define "rocky-server" do |rockyserver|
+    rockyserver.vm.box = "bento/rockylinux-9"
+    rockyserver.vm.hostname = "rocky-server"
+    rockyserver.vm.synced_folder ".", "/vagrant", disabled: true
+    rockyserver.vm.network "private_network", ip: "192.168.56.13"
+    rockyserver.vm.provider "virtualbox" do |vb|
+      vb.name = "software-lab-rocky-server"
+      vb.memory = "2048"
+      vb.cpus = 2
+      vb.customize ["modifyvm", :id, "--groups", "/software-lab"]
+    end
+    rockyserver.vm.provision "shell", inline: <<-SHELL
+      echo "=== Rocky Server Setup ==="
+      dnf check-update || true
+      echo "Rocky server ready for local repository demonstrations"
+    SHELL
+  end
+end

@@ -1,0 +1,23 @@
+Vagrant.configure("2") do |config|
+  config.vm.box = "bento/ubuntu-22.04"
+  config.vm.hostname = "filesystem-lab"
+  config.vm.synced_folder ".", "/vagrant", disabled: true
+  config.vm.provider "virtualbox" do |vb|
+    vb.memory = 1024
+    vb.cpus = 2
+  end
+  # Extra disks for partitioning, formatting, and mounting practice
+  config.vm.disk :disk, size: "5GB", name: "lab-disk-1"
+  config.vm.disk :disk, size: "5GB", name: "lab-disk-2"
+  config.vm.disk :disk, size: "10GB", name: "lab-disk-3"
+  config.vm.disk :disk, size: "3GB", name: "lab-disk-4"
+  config.vm.disk :disk, size: "4GB", name: "lab-disk-5"
+  # Provisioning: install filesystem tools
+  config.vm.provision "shell", inline: <<-SHELL
+    set -eux
+    export DEBIAN_FRONTEND=noninteractive
+    apt-get update -y
+    apt-get install -y gdisk parted xfsprogs e2fsprogs dosfstools ncdu
+    mkdir -p /mnt/data /mnt/server-backups
+  SHELL
+end
