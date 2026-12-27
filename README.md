@@ -6,6 +6,11 @@ Apple Silicon Mac (M-series) ပေါ်မှာ Linux လေ့ကျင့�
 
 **လိုအပ်ချက်:** [Homebrew](https://brew.sh)၊ RAM 16 GB (အကြံပြုချက်)၊ disk နေရာလွတ် 40 GB လောက်၊ internet (ပထမဆုံးအကြိမ် box download 1.5 GB လောက်)
 
+**M1 နဲ့ RAM 8 GB Mac များ:** M1 အပါအဝင် တခြား Apple Silicon Mac တွေမှာလည်း အလုပ်လုပ်သင့်ပါတယ်၊ ဒါပေမဲ့ M6 မှာပဲ စမ်းသပ်ထားပါတယ်။ RAM 8 GB ဆိုရင် lab တစ်ခုပဲ တစ်ကြိမ်ဖွင့်ပါ။
+
+- `software-lab` က RAM 3 GB သုံးပါတယ် (VM တစ်လုံး 1 GB)။ လိုတဲ့ VM ကိုပဲ ဖွင့်ချင်ရင် `vagrant up ubuntu-client` လို့ run ပါ။
+- `network-lab` က VM ခြောက်လုံးအတွက် RAM 6 GB လိုတာမို့ 8 GB Mac မှာ မလောက်နိုင်ပါဘူး။
+
 ## တစ်ကြိမ်ပဲ လုပ်ရမယ့် Setup
 
 **1. VirtualBox နဲ့ Vagrant ကို install လုပ်ပါ။**

@@ -2,6 +2,12 @@
 
 Tested 2026-12-27: macOS 27.3 (M6), VirtualBox 7.2.24, Vagrant 2.4.9.
 
+Other Apple Silicon Macs, including M1, should work too, but have not been tested.
+
+**Memory:** 16 GB RAM is recommended. On an 8 GB Mac, run one lab at a time.
+`software-lab` uses 3 GB (1 GB per VM); to use less, start only the VM you need, for example `vagrant up ubuntu-client`.
+`network-lab` needs 6 GB for its six VMs, which is too tight for 8 GB.
+
 ## One-time setup
 
 ```bash
