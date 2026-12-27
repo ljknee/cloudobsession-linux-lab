@@ -22,6 +22,30 @@ git clone https://github.com/ljknee/cloudobsession-linux-lab.git
 | `nfs-lab` | NFS, autofs | nfs-server, nfs-client |
 | `network-lab` | routing, NAT, firewall, DNS, DHCP | edge-router, internal-fw, server1, server2, client1, client2 |
 
+## Lab diagrams
+
+VMs, IP addresses, and disks in each lab. To edit a diagram, change `diagram.html` in its lab folder and export it to `diagram.png` again.
+
+### software-lab
+
+![software-lab: two clients and a local repository server](software-lab/diagram.png)
+
+### filesystem-lab
+
+![filesystem-lab: five disks: partition, format, mount](filesystem-lab/diagram.png)
+
+### storage-lab
+
+![storage-lab: six disks for swap, RAID, LVM and quota](storage-lab/diagram.png)
+
+### nfs-lab
+
+![nfs-lab: NFS client and server](nfs-lab/diagram.png)
+
+### network-lab
+
+![network-lab: two LANs, firewall and router](network-lab/diagram.png)
+
 ## Daily use
 
 Run these inside a lab folder:
