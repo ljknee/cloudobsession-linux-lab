@@ -4,9 +4,52 @@ Apple Silicon Mac (M-series) ပေါ်မှာ Linux လေ့ကျင့�
 
 စမ်းသပ်ထားတဲ့ version: macOS 27.3၊ VirtualBox 7.2.24၊ Vagrant 2.4.9
 
-**လိုအပ်ချက်:** [Homebrew](https://brew.sh)၊ RAM 16 GB (အကြံပြုချက်)၊ disk နေရာလွတ် 40 GB လောက်၊ internet (ပထမဆုံးအကြိမ် box download 1.5 GB လောက်)
+**လိုအပ်ချက်:** [Homebrew](https://brew.sh) နဲ့ Git (install လုပ်နည်း အောက်မှာ ပါပါတယ်)၊ RAM 16 GB (အကြံပြုချက်)၊ disk နေရာလွတ် 40 GB လောက်၊ internet (ပထမဆုံးအကြိမ် box download 1.5 GB လောက်)
 
 **Mac မှာ RAM 16 GB ပဲ ရှိရင်:** lab တစ်ခုပဲ တစ်ကြိမ်ဖွင့်ပြီး တခြား app အကြီးတွေကို ပိတ်ထားပါ။ `software-lab` နဲ့ `network-lab` က VM အားလုံးဖွင့်ရင် RAM 6 GB စီ သုံးပါတယ်။ `software-lab` မှာ လိုတဲ့ VM ကိုပဲ ဖွင့်ချင်ရင် `vagrant up ubuntu-client` လို့ run ပါ။
+
+## Homebrew နဲ့ Git ကို အမြန် Setup လုပ်နည်း
+
+`brew --version` နဲ့ `git --version` နှစ်ခုလုံး version ပြရင် ဒီအပိုင်းကို ကျော်နိုင်ပါတယ်။
+
+**1. Homebrew ကို install လုပ်ပါ။** Terminal ကို ဖွင့်ပြီး run ပါ။
+
+```bash
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+```
+
+Mac password တောင်းပါလိမ့်မယ်။ ရိုက်တဲ့အခါ စာလုံးတွေ မပေါ်တာက ပုံမှန်ပါ။ Xcode Command Line Tools မရှိသေးရင် တစ်ခါတည်း install လုပ်ပေးတဲ့အတွက် အချိန်အနည်းငယ် ကြာနိုင်ပါတယ်။
+
+**2. `brew` command ကို Terminal က သိအောင် လုပ်ပါ။**
+
+```bash
+echo 'eval "$(/opt/homebrew/bin/brew shellenv zsh)"' >> ~/.zprofile
+eval "$(/opt/homebrew/bin/brew shellenv zsh)"
+```
+
+ဒီအဆင့်ကို ကျော်ရင် `command not found: brew` ဆိုတဲ့ error တက်နိုင်ပါတယ်။
+
+**3. Git ကို install လုပ်ပါ။**
+
+```bash
+brew install git
+```
+
+**4. အဆင်ပြေမပြေ စစ်ပါ။**
+
+```bash
+brew --version
+git --version
+```
+
+**5. Git မှာ အမည်နဲ့ email ထည့်ပါ (commit လုပ်မယ်ဆိုမှ လိုပါတယ်)။** ဒီ lab တွေကို clone လုပ်ရုံဆိုရင် မလိုပါဘူး။
+
+```bash
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+```
+
+ဒီ email ကို public repository ရဲ့ commit တွေမှာ လူတိုင်း မြင်နိုင်ပါတယ်။ မပြချင်ရင် GitHub → Settings → Emails မှာ ပြထားတဲ့ `noreply` email ကို သုံးပါ။
 
 ## တစ်ကြိမ်ပဲ လုပ်ရမယ့် Setup
 
